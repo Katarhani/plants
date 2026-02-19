@@ -1,0 +1,23 @@
+<!-- личный кабинет -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Добро пожаловать, {{ username }}! 👋</h2>
+    <p>Загрузите изображение листа растения для анализа</p>
+    
+    <div class="upload-area" id="uploadArea">
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="file" id="imageInput" name="image" accept="image/*" required>
+            <button type="submit" class="btn btn-primary">Анализировать изображение</button>
+        </form>
+    </div>
+    
+    <div id="result" style="display: none;">
+        <h3>Результат анализа:</h3>
+        <div id="resultContent"></div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
